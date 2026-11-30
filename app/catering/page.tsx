@@ -43,7 +43,7 @@ const FAQ = [
   {
     question: "How far in advance should I order?",
     answer:
-      "We require at least 48 hours advance notice. For large events (100+ guests), 2-3 weeks is recommended.",
+      "We require at least 48 hours advance notice. For large events (100+ guests), ordering one week ahead is recommended.",
   },
   {
     question: "Do you deliver?",
