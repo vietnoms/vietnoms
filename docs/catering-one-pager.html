@@ -11,27 +11,36 @@
   body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); font-size: 9.6pt; line-height: 1.38; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .page { width: 8.5in; height: 11in; display: flex; flex-direction: column; }
 
-  header { flex-shrink: 0; background: var(--black); color: #fff; padding: 0.34in 0.55in 0.28in; position: relative; overflow: hidden; }
+  header { flex-shrink: 0; background: var(--black); color: #fff; padding: 0.26in 0.55in 0.24in; position: relative; overflow: hidden; }
   header::after { content:""; position:absolute; left:0; right:0; bottom:0; height:5px; background: linear-gradient(90deg, var(--yellow), #ffb347 50%, var(--red)); }
+  .head { display: flex; align-items: center; gap: 18px; }
+  .logo { width: 1.05in; height: 1.05in; border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 0 2px rgba(253,208,92,.35); }
   .brand { font-size: 10pt; letter-spacing: .22em; text-transform: uppercase; color: var(--yellow); font-weight: 700; }
-  h1 { font-size: 30pt; line-height: 1.05; margin-top: 6px; font-weight: 800; letter-spacing: -.01em; }
-  .lede { margin-top: 8px; color: #d6d6d6; font-size: 10.5pt; max-width: 4.6in; }
-  .price { position: absolute; right: 0.55in; top: 0.34in; text-align: right; }
+  h1 { font-size: 27pt; line-height: 1.05; margin-top: 4px; font-weight: 800; letter-spacing: -.01em; }
+  .lede { margin-top: 6px; color: #d6d6d6; font-size: 10pt; max-width: 3.9in; }
+  .price { position: absolute; right: 0.55in; top: 0.3in; text-align: right; }
   .price .amt { font-size: 40pt; font-weight: 800; color: #fff; line-height: 1; }
   .price .amt sup { font-size: 18pt; vertical-align: top; position: relative; top: 6px; margin-right: 2px; color: var(--yellow); }
   .price .per { font-size: 9.5pt; color: #cfcfcf; margin-top: 4px; }
   .price .min { display:inline-block; margin-top: 8px; background: var(--red); color:#fff; font-weight:700; font-size: 8.5pt; padding: 3px 9px; border-radius: 99px; letter-spacing: .03em; }
 
-  main { flex: 1; padding: 0.22in 0.55in 0.16in; display: flex; flex-direction: column; justify-content: space-between; min-height: 0; }
-  h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: .14em; color: var(--red); font-weight: 800; margin-bottom: 7px; }
+  main { flex: 1; padding: 0.22in 0.55in 0.16in; display: flex; flex-direction: column; justify-content: space-between; gap: 0.1in; min-height: 0; }
+  h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: .14em; color: var(--red); font-weight: 800; margin-bottom: 6px; }
   h3 { font-size: 12pt; font-weight: 800; color: var(--black); }
 
-  .included { background: var(--cream); border-radius: 10px; padding: 13px 16px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .incwrap { display: flex; position: relative; padding-left: 1.55in; background: var(--cream); border-radius: 10px; overflow: hidden; }
+  .incwrap img { position: absolute; left: 0; top: 0; width: 1.55in; height: 100%; object-fit: cover; object-position: center 40%; flex-shrink: 0; }
+  .included { flex: 1; padding: 9px 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px 16px; align-content: center; }
   .included div b { display:block; font-size: 8pt; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 2px; }
   .included div span { font-size: 9.2pt; font-weight: 600; color: var(--black); }
 
   .styles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .card { border: 1px solid var(--line); border-radius: 10px; padding: 13px 16px; border-top: 4px solid var(--red); }
+  .card { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; border-top: 4px solid var(--red); display: grid; grid-template-columns: 1.2in 1fr; }
+  .card { position: relative; }
+  .card .body { grid-column: 2; }
+  .card img { position: absolute; top: 0; left: 0; bottom: 0; width: 1.2in; height: 100%; object-fit: cover; display: block; }
+  .card .body { padding: 11px 14px; }
+  .card p { font-size: 9pt; }
   .card.alt { border-top-color: var(--yellow); }
   .tag { font-size: 8.5pt; font-weight: 700; color: #b8860b; margin: 2px 0 6px; }
   .card p { color: var(--muted); }
@@ -41,7 +50,7 @@
 
   .two { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; }
   table { width: 100%; border-collapse: collapse; }
-  td { padding: 4px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td { padding: 3px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
   td.r { text-align: right; font-weight: 700; white-space: nowrap; padding-left: 10px; }
   .badge { display: inline-block; font-size: 7pt; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 1px 5px; border-radius: 3px; margin-left: 4px; vertical-align: 1px; }
   .b-fav { background: #fff3cf; color: #8a6400; }
@@ -65,9 +74,14 @@
 <body>
 <div class="page">
   <header>
-    <div class="brand">Vietnoms · San Jose</div>
-    <h1>Vietnamese Catering</h1>
-    <p class="lede">Bring the bold flavors of Vietnam to your next event: bun bowl bars, party platters, and individually prepared bowls. Built for office lunches, weddings, and parties.</p>
+    <div class="head">
+      <img class="logo" src="assets/logo.jpg" alt="Vietnoms logo">
+      <div>
+        <div class="brand">Vietnoms · San Jose</div>
+        <h1>Vietnamese Catering</h1>
+        <p class="lede">Bring the bold flavors of Vietnam to your next event: bun bowl bars, party platters, and individually prepared bowls. Built for office lunches, weddings, and parties.</p>
+      </div>
+    </div>
     <div class="price">
       <div class="amt"><sup>$</sup>20</div>
       <div class="per">per person, before tax</div>
@@ -78,6 +92,8 @@
   <main>
     <section>
       <h2>Every serving includes</h2>
+      <div class="incwrap">
+      <img src="assets/premade-closeup.jpg" alt="Vietnoms bowl with egg rolls, grilled shrimp, lemongrass chicken, fresh toppings and house sauce">
       <div class="included">
         <div><b>Base</b><span>Rice, vermicelli noodles, or salad</span></div>
         <div><b>Protein</b><span>Your choice of 5 (below)</span></div>
@@ -85,22 +101,29 @@
         <div><b>Side</b><span>Egg rolls or shredded pork</span></div>
         <div><b>Sauce</b><span>House sauce, vinaigrette, or vegan soy</span></div>
       </div>
+      </div>
     </section>
 
     <section>
       <h2>Two ways to cater</h2>
       <div class="styles">
         <div class="card">
+          <img src="assets/buffet.jpg" alt="Guests serving themselves from a Vietnoms buffet">
+          <div class="body">
           <h3>Buffet Style</h3>
           <div class="tag">Best for 40+ guests</div>
-          <p>Party trays of your chosen bases, proteins, sides, and sauces with all the toppings. Guests serve themselves.</p>
+          <p>Party trays of your chosen bases, proteins, sides, sauces, and toppings. Guests serve themselves.</p>
           <ul class="checks"><li>Self-serve trays</li><li>Mix bases, sides &amp; sauces</li><li>Great for big groups</li></ul>
+          </div>
         </div>
         <div class="card alt">
+          <img src="assets/premade-bowls.jpg" alt="Stacks of labeled Vietnoms pre-made bowls">
+          <div class="body">
           <h3>Pre-made Bowls</h3>
           <div class="tag">Best for under 40 guests</div>
-          <p>Individually assembled bowls with your chosen base and protein. Side and sauce are matched to each bowl, and every bowl is labeled.</p>
-          <ul class="checks"><li>Individual portions</li><li>Choose base + protein per bowl</li><li>Easy distribution</li></ul>
+          <p>Individually assembled bowls with your chosen base and protein, matching side and sauce. Every bowl is labeled.</p>
+          <ul class="checks"><li>Individual portions</li><li>Base + protein per bowl</li><li>Easy distribution</li></ul>
+          </div>
         </div>
       </div>
     </section>
