@@ -187,6 +187,16 @@ export default async function CateringPage() {
           <p className="mt-2 text-center text-gray-400">
             Pay online or submit an inquiry — we&apos;ll handle the rest.
           </p>
+          <p className="mt-3 text-center">
+            <a
+              href="/catering/Vietnoms-Catering.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-semibold text-brand-yellow underline underline-offset-4 hover:text-yellow-300 transition-colors"
+            >
+              Download our catering sheet (PDF)
+            </a>
+          </p>
           <div className="mt-8">
             <CateringWizard />
           </div>
