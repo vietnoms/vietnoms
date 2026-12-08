@@ -18,6 +18,7 @@ export function Footer() {
     { href: RESTAURANT.orderDeliveryUrl, label: "Order Delivery", external: true },
     { href: "/specials", label: "Specials" },
     { href: "/rewards", label: "Rewards" },
+    { href: "/delivery", label: "Delivery" },
     { href: "/catering", label: "Catering" },
     { href: "/gift-cards", label: "Gift Cards" },
     { href: "/about", label: "About Us" },
