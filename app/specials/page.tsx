@@ -6,6 +6,7 @@ import { EmailSignupForm } from "@/components/marketing/email-signup-form";
 import { BreadcrumbSchema } from "@/components/schema-markup";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/specials" },
   title: "Specials & Limited-Time Offers",
   description:
     "Current specials, limited-time dishes, and events at Vietnoms in San Jose. Check back often — these don't last.",

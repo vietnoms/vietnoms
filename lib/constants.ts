@@ -19,7 +19,9 @@ export const RESTAURANT = {
   },
   priceRange: "$$",
   cuisine: "Vietnamese",
-  url: "https://vietnoms.com",
+  // Canonical host. vietnoms.com redirects here (308), so every canonical,
+  // sitemap and schema URL must use www to avoid pointing search engines at a redirect.
+  url: "https://www.vietnoms.com",
   // Square online ordering link (Cash App), matching the in-store kiosk ordering flow.
   // Points at the base ordering page so the customer can choose delivery and enter
   // their address themselves — the /delivery path only resolves once that's done.

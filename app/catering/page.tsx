@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/accordion";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/catering" },
   title: "Vietnamese Catering San Jose for 10-500+ Guests | Bun Bowl Bars & Party Platters",
   description:
     "Vietnamese catering in downtown San Jose for 10-500+ guests. Bun bowl bars, party platters, and pre-made bowls at $20 per person, 48 hours' notice. Corporate events, weddings, and parties.",

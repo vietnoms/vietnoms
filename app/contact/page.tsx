@@ -5,6 +5,7 @@ import { BreadcrumbSchema } from "@/components/schema-markup";
 import { MapPin, Phone, Clock, Mail } from "lucide-react";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact Vietnoms | Vietnamese Restaurant San Jose",
   description: `Visit Vietnoms at ${RESTAURANT.address.full}. Call ${RESTAURANT.phone} for reservations, takeout, or catering inquiries.`,
   openGraph: {

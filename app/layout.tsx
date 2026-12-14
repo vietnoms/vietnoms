@@ -43,10 +43,6 @@ export async function generateMetadata(): Promise<Metadata> {
       description: SEO_DEFAULTS.description,
       images: [ogImage],
     },
-    robots: {
-      index: true,
-      follow: true,
-    },
   };
 }
 

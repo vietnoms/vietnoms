@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { BreadcrumbSchema } from "@/components/schema-markup";
 import { RESTAURANT } from "@/lib/constants";
 import { getAllContent } from "@/lib/db/site-content";
+import { getMenuItemBySlug } from "@/lib/menu-data";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About Vietnoms | Vietnamese Restaurant in SoFA Market, San Jose",
   description:
     "Vietnoms is one Vietnamese restaurant in SoFA Market, San Jose, not a chain. Bun bowls, banh mi, pickup, delivery and catering. Our story and the facts.",
@@ -21,22 +23,43 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: RESTAURANT.name,
+  "@id": `${RESTAURANT.url}/#organization`,
   url: RESTAURANT.url,
+  logo: `${RESTAURANT.url}/images/logo.png`,
   description: ENTITY_LINE,
+  sameAs: Object.values(RESTAURANT.social),
   alternateName: ["Vietnoms SJ", "vietnoms.com"],
 };
 
-const FACTS = [
-  { label: "Signature bun bowl", value: "$19.95" },
-  { label: "Nuoc Mam Wings", value: "$16.00" },
-  { label: "Vegan Banh Mi", value: "$13.50" },
-  { label: "Hours, Monday to Thursday", value: "11:30 AM – 7:00 PM" },
+// Prices come from the live Square menu so this page never shows a stale
+// price; a dish that can't be loaded is simply left off.
+const PRICE_SLUGS = [
+  "bun-bowl-vermicelli-noodle",
+  "nuoc-mam-wings-as-seen-on-diners-drive-ins-and-dives",
+  "vegan-banh-mi-no-mayo",
+];
+
+const STATIC_FACTS = [
+  ...RESTAURANT.hours.map((h) => ({ label: `Hours, ${h.days.replace(" - ", " to ")}`, value: `${h.open} – ${h.close}` })),
   { label: "Pickup orders", value: "Ready in 15-20 min" },
   { label: "Catering", value: "10-500+ guests" },
 ];
 
+async function getFacts() {
+  const prices = await Promise.all(
+    PRICE_SLUGS.map(async (slug) => {
+      const item = await getMenuItemBySlug(slug).catch(() => null);
+      return item && item.price > 0 ? { label: item.name, value: item.formattedPrice } : null;
+    })
+  );
+  return [...prices.filter((p): p is { label: string; value: string } => p !== null), ...STATIC_FACTS];
+}
+
 export default async function AboutPage() {
-  const content = await getAllContent().catch(() => ({} as Record<string, string>));
+  const [content, FACTS] = await Promise.all([
+    getAllContent().catch(() => ({} as Record<string, string>)),
+    getFacts(),
+  ]);
   const about = {
     heroSubtitle: content.about_hero_subtitle || null,
     originTitle: content.about_origin_title || null,

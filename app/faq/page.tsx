@@ -10,6 +10,7 @@ import { FAQSchema, BreadcrumbSchema } from "@/components/schema-markup";
 import { RESTAURANT } from "@/lib/constants";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/faq" },
   title: "FAQ | Hours, Ordering, Parking & More",
   description:
     "Answers to common questions about Vietnoms in San Jose — hours, online ordering, parking at SoFa Market, catering, gift cards, dietary options, and rewards.",
@@ -41,7 +42,7 @@ const FAQS = [
   {
     question: "Do you have vegetarian, vegan, or gluten-free options?",
     answer:
-      "Plenty. Our vegan Vietnamese dishes in SoFA Market, San Jose, are Vegarice ($19.95), Vegancelli ($19.95) and Vegan Salad ($16.95), each with stir-fried tofu, plus a Vegan Banh Mi ($13.50), and the Bun Bowl also comes with a vegan egg roll, most bowls can be made vegetarian or vegan, and we have gluten-free options. Use the dietary filters on our menu page, and tell us about allergies when you order.",
+      "Plenty. Our vegan Vietnamese dishes in SoFA Market, San Jose, are Vegarice, Vegancelli and Vegan Salad, each with stir-fried tofu, plus a Vegan Banh Mi, and the Bun Bowl also comes with a vegan egg roll, most bowls can be made vegetarian or vegan, and we have gluten-free options. Use the dietary filters on our menu page, and tell us about allergies when you order.",
   },
   {
     question: "Do you cater?",
@@ -86,7 +87,7 @@ export default function FAQPage() {
             FAQ
           </h1>
           <p className="mt-4 text-gray-400">
-            Yes, Vietnoms serves vegan Vietnamese food in SoFA Market, San Jose: Vegarice ($19.95), Vegancelli ($19.95) and Vegan Salad ($16.95), each with stir-fried tofu, plus a Vegan Banh Mi ($13.50). See the{" "}
+            Yes, Vietnoms serves vegan Vietnamese food in SoFA Market, San Jose: Vegarice, Vegancelli and Vegan Salad, each with stir-fried tofu, plus a Vegan Banh Mi. See the{" "}
             <Link href="/menu" className="text-brand-yellow hover:underline">
               vegan menu
             </Link>.

@@ -14,6 +14,7 @@ const QUESTION =
   "How do I get Vietnamese food delivered or ready for pickup in downtown San Jose?";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/delivery" },
   title: QUESTION,
   description: `Vietnoms in SoFA Market, ${RESTAURANT.address.full}, takes online orders for pickup or delivery. Pickup is ready in 15-20 min. Bun bowls, banh mi, wings and vegan options.`,
 };
@@ -51,7 +52,7 @@ const FAQS: {
   {
     question: "What should I order for delivery or pickup?",
     answer:
-      "Bun bowls, banh mi, wings and our vegan options are easy to take with you or have delivered. Menu prices: bun bowl (signature) $19.95, vegan banh mi $13.50, Nuoc Mam Wings $16.00.",
+      "Bun bowls, banh mi, wings and our vegan options are easy to take with you or have delivered. Current prices are on our menu page.",
     link: { href: "/menu", label: "See the full menu" },
   },
   {

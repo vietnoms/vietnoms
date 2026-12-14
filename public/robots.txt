@@ -8,7 +8,7 @@ Disallow: /unsubscribe/
 Disallow: /admin/
 
 # Host
-Host: https://vietnoms.com
+Host: https://www.vietnoms.com
 
 # Sitemaps
-Sitemap: https://vietnoms.com/sitemap.xml
+Sitemap: https://www.vietnoms.com/sitemap.xml

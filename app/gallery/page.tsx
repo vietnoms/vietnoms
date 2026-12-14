@@ -5,6 +5,7 @@ import { GalleryGrid } from "@/components/gallery-grid";
 import { listMedia } from "@/lib/db/media";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/gallery" },
   title: "Gallery | Vietnoms Vietnamese Restaurant",
   description:
     "Browse photos of our authentic Vietnamese dishes, restaurant interior, catering events, and team at Vietnoms in San Jose.",
