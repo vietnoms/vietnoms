@@ -57,3 +57,18 @@ Vercel Hobby runs the daily job once (`/api/cron/tick`, 18:00 UTC ≈ 10–11am 
 - [ ] Recompress `public/images/hero.jpg` (528 KB → target <200 KB WebP/JPEG q70) — it loads as a raw CSS background on the homepage fallback.
 - [ ] Confirm `NEXT_PUBLIC_GA_ID` is set in Vercel if you want Google Analytics.
 - [ ] Set `CRON_SECRET` in Vercel so the cron endpoint requires auth.
+
+## 7. AI & search visibility tracker (Admin → Visibility)
+
+Every Monday (`/api/cron/visibility`, 15:00 UTC ≈ 7am PT) the site asks ChatGPT, Claude, Gemini and Perplexity the questions in `lib/visibility/config.ts`, with live web search on, and records whether each answer recommends Vietnoms, where in the list, whether it links vietnoms.com, and which other places it names. It also reads your Google keyword positions. Results and week-over-week trends show at **/admin/visibility**, with a **Run scan now** button.
+
+Keys to add in Vercel (Settings → Environment Variables, Production):
+
+| Key | What it unlocks | Where to get it |
+|---|---|---|
+| `AI_GATEWAY_API_KEY` | The AI answers (required) | Vercel dashboard → AI Gateway → API Keys. Each scan is 48 answers with web search, roughly $1–2 a week from your AI Gateway credits. Fewer questions or assistants in `config.ts` = cheaper. |
+| `GSC_CLIENT_EMAIL`, `GSC_PRIVATE_KEY` | Free Google keyword positions, clicks and impressions from Search Console | Google Cloud console → create a service account → Keys → JSON key. Copy `client_email` and `private_key` into these two variables. Then in Search Console → Settings → Users and permissions, add that email as a **Restricted** user. |
+| `GSC_SITE_URL` (optional) | Which Search Console property to read | Defaults to `sc-domain:vietnoms.com` (a Domain property). If yours is a URL-prefix property, set e.g. `https://www.vietnoms.com/`. |
+| `SERPER_API_KEY` (optional) | Live Google position from San Jose for each tracked keyword, incl. the map pack | serper.dev. 10 keywords a week is about 40 searches a month. |
+
+To change what's tracked, edit `TRACKED_PROMPTS`, `TRACKED_KEYWORDS` and `COMPETITORS` in `lib/visibility/config.ts`. AI answers vary from run to run, so read the trend over several weeks rather than one scan.
