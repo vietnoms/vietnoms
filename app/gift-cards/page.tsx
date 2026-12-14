@@ -5,6 +5,7 @@ import { GiftCardForm } from "@/components/gift-card-form";
 import { GiftCardBalance } from "@/components/gift-card-balance";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/gift-cards" },
   title: "Gift Cards | Vietnoms Vietnamese Restaurant",
   description:
     "Give the gift of authentic Vietnamese food. Purchase a Vietnoms digital gift card for friends and family. Available in $25, $50, $75, and $100 amounts.",

@@ -22,6 +22,7 @@ export async function generateMetadata({
   if (!post) return { title: "Post Not Found" };
 
   return {
+    alternates: { canonical: `/blog/${post.slug}` },
     title: post.title,
     description: post.description,
     keywords: post.keywords,

@@ -7,6 +7,7 @@ import { EmailSignupForm } from "@/components/marketing/email-signup-form";
 import { BreadcrumbSchema } from "@/components/schema-markup";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/rewards" },
   title: "Vietnoms Rewards | Earn Points on Every Order",
   description:
     "Join Vietnoms Rewards free with just your phone number. Earn points on every order and redeem them for free food.",

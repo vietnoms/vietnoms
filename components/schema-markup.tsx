@@ -1,4 +1,4 @@
-import { RESTAURANT } from "@/lib/constants";
+import { RESTAURANT, SEO_DEFAULTS } from "@/lib/constants";
 
 interface SchemaProps {
   schema: Record<string, unknown>;
@@ -13,14 +13,45 @@ function JsonLd({ schema }: SchemaProps) {
   );
 }
 
+const DAY_RANGES: Record<string, string[]> = {
+  "Monday - Thursday": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+  "Friday - Saturday": ["Friday", "Saturday"],
+  Sunday: ["Sunday"],
+};
+
+/** "11:30 AM" -> "11:30", "7:00 PM" -> "19:00" */
+function to24h(t: string): string {
+  const m = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(t.trim());
+  if (!m) return t;
+  let h = Number(m[1]) % 12;
+  if (m[3].toUpperCase() === "PM") h += 12;
+  return `${String(h).padStart(2, "0")}:${m[2]}`;
+}
+
+/** Opening hours derived from RESTAURANT.hours so the schema never drifts from the site. */
+export function openingHoursSpecification() {
+  return RESTAURANT.hours.map((h) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: DAY_RANGES[h.days] ?? [h.days],
+    opens: to24h(h.open),
+    closes: to24h(h.close),
+  }));
+}
+
+export const RESTAURANT_ID = `${RESTAURANT.url}/#restaurant`;
+
 export function RestaurantSchema() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Restaurant",
+    "@id": RESTAURANT_ID,
     name: RESTAURANT.name,
+    description: SEO_DEFAULTS.description,
     image: `${RESTAURANT.url}/images/og-image.jpg`,
+    logo: `${RESTAURANT.url}/images/logo.png`,
     url: RESTAURANT.url,
     telephone: RESTAURANT.phone,
+    email: RESTAURANT.email,
     priceRange: RESTAURANT.priceRange,
     servesCuisine: RESTAURANT.cuisine,
     address: {
@@ -36,35 +67,27 @@ export function RestaurantSchema() {
       latitude: RESTAURANT.geo.lat,
       longitude: RESTAURANT.geo.lng,
     },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-        ],
-        opens: "11:30",
-        closes: "19:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Friday", "Saturday"],
-        opens: "11:30",
-        closes: "20:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Sunday"],
-        opens: "11:30",
-        closes: "19:00",
-      },
-    ],
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      `${RESTAURANT.name}, ${RESTAURANT.address.full}`
+    )}`,
+    containedInPlace: {
+      "@type": "Place",
+      name: "SoFA Market",
+      address: RESTAURANT.address.full,
+    },
+    sameAs: Object.values(RESTAURANT.social),
+    openingHoursSpecification: openingHoursSpecification(),
     menu: `${RESTAURANT.url}/menu`,
     hasMenu: {
       "@type": "Menu",
       url: `${RESTAURANT.url}/menu`,
+    },
+    subjectOf: {
+      "@type": "TVEpisode",
+      name: "Coast to Coast Creations",
+      episodeNumber: 5,
+      partOfSeason: { "@type": "TVSeason", seasonNumber: 55 },
+      partOfSeries: { "@type": "TVSeries", name: "Diners, Drive-Ins and Dives" },
     },
   };
 

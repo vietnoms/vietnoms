@@ -37,6 +37,7 @@ export async function generateMetadata({
     `Order ${item.name} from Vietnoms — authentic Vietnamese cuisine in San Jose. ${item.formattedPrice}.`;
 
   return {
+    alternates: { canonical: `/menu/${item.slug}` },
     title: `${item.name} | Vietnoms Menu`,
     description,
     openGraph: {

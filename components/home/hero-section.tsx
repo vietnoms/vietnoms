@@ -80,12 +80,13 @@ export function HeroSection({ title, subtitle }: HeroSectionProps) {
           >
             <span className="h-px w-12 bg-gradient-to-r from-brand-yellow to-transparent" />
             <span className="text-brand-yellow text-sm font-medium tracking-widest uppercase">
-              San Jose&apos;s Favorite
+              Vietnamese Restaurant · SoFA Market, San Jose
             </span>
           </motion.div>
 
           {/* Main heading with staggered animation */}
           <h1 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-[0.95]">
+            <span className="sr-only">Vietnoms, Vietnamese restaurant in downtown San Jose: </span>
             {lines.map((line, i) => (
               <motion.span
                 key={i}

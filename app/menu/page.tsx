@@ -10,6 +10,7 @@ import { getMarketingSettings } from "@/lib/marketing/settings";
 import { getBulkItemStats } from "@/lib/db/reviews";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/menu" },
   title: "Menu | Bun Bowls, Wings, Banh Mi & Vietnamese Coffee",
   description:
     "Explore the full Vietnoms menu — bun bowls, wings, banh mi, rice bowls, Vietnamese coffee, and more. Fresh, authentic Vietnamese cuisine in San Jose.",

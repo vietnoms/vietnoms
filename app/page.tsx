@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { HeroSection } from "@/components/home/hero-section";
 import { AboutSnippet } from "@/components/home/about-snippet";
 import { FeaturedDishes } from "@/components/home/featured-dishes";
@@ -13,6 +14,10 @@ import { getMenuItems } from "@/lib/menu-data";
 import { getGoogleReviews, getGoogleReviewsUnfiltered } from "@/lib/google-reviews";
 import { getActiveAnnouncements } from "@/lib/db/announcements";
 import { unstable_cache } from "next/cache";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const getCachedContent = unstable_cache(getAllContent, ["site-content"], {
   tags: ["site-content"],

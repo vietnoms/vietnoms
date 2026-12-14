@@ -5,6 +5,7 @@ import { ApplicationForm } from "@/components/careers/application-form";
 import { BreadcrumbSchema } from "@/components/schema-markup";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/careers" },
   title: "Careers | Join the Vietnoms Team",
   description:
     "Work at Vietnoms in downtown San Jose. See open roles and apply online.",
