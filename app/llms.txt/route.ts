@@ -11,7 +11,7 @@ export const dynamic = "force-static";
 
 export function GET() {
   const base = RESTAURANT.url;
-  const hours = RESTAURANT.hours.map((h) => `- ${h.days}: ${h.open} to ${h.close}`).join("\n");
+  const hours = RESTAURANT.hours.map((h) => `  - ${h.days}: ${h.open} to ${h.close}`).join("\n");
   const posts = getAllPosts()
     .map((p) => `- [${p.title}](${base}/blog/${p.slug}): ${p.description}`)
     .join("\n");
