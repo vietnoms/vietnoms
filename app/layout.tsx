@@ -5,6 +5,7 @@ import { RestaurantSchema } from "@/components/schema-markup";
 import { CartProvider } from "@/lib/cart-context";
 import { AuthProvider } from "@/lib/auth-context";
 import { CartDrawer } from "@/components/order/cart-drawer";
+import { ClosureNotice } from "@/components/closure-notice";
 import { PopupGate } from "@/components/marketing/popup-gate";
 import { SEO_DEFAULTS, RESTAURANT } from "@/lib/constants";
 import { getContent } from "@/lib/db/site-content";
@@ -78,7 +79,10 @@ export default function RootLayout({
         <AuthProvider>
           <CartProvider>
             <Nav />
-            <main className="flex-1 pt-20">{children}</main>
+            <main className="flex-1 pt-20">
+              <ClosureNotice />
+              {children}
+            </main>
             <Footer />
             <CartDrawer />
             <PopupGate />

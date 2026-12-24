@@ -1,3 +1,4 @@
+import { isClosedDate } from "./closures";
 import { RESTAURANT } from "./constants";
 
 /** IANA timezone the restaurant operates in. All customer-facing times are in this zone. */
@@ -58,6 +59,8 @@ function parseTime(timeStr: string, refDate: Date): Date {
 }
 
 function getTodayHours(date: Date = new Date()) {
+  const dateStr = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+  if (isClosedDate(dateStr)) return null;
   return findHoursForDay(DAY_NAMES[date.getDay()]);
 }
 
@@ -250,7 +253,7 @@ function weekdayOf(dateStr: string): number | null {
 /** Restaurant hours for a calendar date, or null if closed / malformed. */
 export function getHoursForDateString(dateStr: string): HoursEntry | null {
   const dow = weekdayOf(dateStr);
-  if (dow === null) return null;
+  if (dow === null || isClosedDate(dateStr)) return null;
   return findHoursForDay(DAY_NAMES[dow]);
 }
 

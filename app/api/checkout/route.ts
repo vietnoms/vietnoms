@@ -7,6 +7,7 @@ import { findCustomerByPhone, createSquareCustomer } from "@/lib/square-customer
 import { normalizePhone, sendSms } from "@/lib/twilio";
 import { sendOrderReceiptLink } from "@/lib/email";
 import { MAX_ADVANCE_DAYS } from "@/lib/restaurant-hours";
+import { CLOSURE_NOTICE, isClosedDate, isOrderingPaused, restaurantDateString } from "@/lib/closures";
 import crypto from "crypto";
 
 interface CheckoutLineItem {
@@ -38,6 +39,10 @@ export async function POST(request: Request) {
   try {
     const body: CheckoutRequest = await request.json();
     const { lineItems, customerInfo, paymentToken, rewardTierId, tipAmount, receiptPreference, optInText, optInEmail } = body;
+
+    if (isOrderingPaused()) {
+      return NextResponse.json({ error: CLOSURE_NOTICE.title }, { status: 400 });
+    }
 
     if (!lineItems?.length) {
       return NextResponse.json({ error: "No items in order" }, { status: 400 });
@@ -166,6 +171,9 @@ export async function POST(request: Request) {
       // Reject pickup times in the past
       if (pickupDate < new Date()) {
         return NextResponse.json({ error: "Pickup time has already passed. Please select a later time." }, { status: 400 });
+      }
+      if (isClosedDate(restaurantDateString(pickupDate))) {
+        return NextResponse.json({ error: "We're closed on that date for the holidays. Please choose another pickup date." }, { status: 400 });
       }
       pickupAt = pickupDate.toISOString();
     }
