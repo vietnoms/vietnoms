@@ -38,6 +38,7 @@ import {
   getNextOpeningTime,
   MAX_ADVANCE_DAYS,
 } from "@/lib/restaurant-hours";
+import { CLOSURE_NOTICE, isOrderingPaused } from "@/lib/closures";
 import { RESTAURANT } from "@/lib/constants";
 import { PaymentErrorBoundary } from "./payment-error-boundary";
 
@@ -406,6 +407,17 @@ export function CheckoutPanel() {
           <p className="mt-2 text-sm text-gray-400">Order ID: <code className="bg-gray-800 px-2 py-0.5 rounded text-gray-200">{completedOrderId}</code></p>
         )}
         <p className="mt-2 text-gray-400">Redirecting to confirmation...</p>
+      </div>
+    );
+  }
+
+  if (isOrderingPaused()) {
+    return (
+      <div className="flex flex-col items-center gap-4 p-6 py-12 text-center">
+        <Clock className="h-12 w-12 text-gray-400" />
+        <h2 className="font-display text-xl font-bold text-white">Online ordering is off today</h2>
+        <p className="text-gray-300">{CLOSURE_NOTICE.title}</p>
+        <Button variant="outline" onClick={closeCheckout}>Back to cart</Button>
       </div>
     );
   }
